@@ -1,44 +1,59 @@
 # MoonBar
 
-The live website for an outdoor lounge bar in Pejë, Kosovo. It gives visitors a quick look at the venue, menu, photos, artist listings, opening hours, and contact details.
+A deployed website for an outdoor lounge bar in Pejë, Kosovo. It brings the venue’s story, menu, hours, artist listings, gallery, and contact details together in a responsive single-page experience.
 
-**Live site:** https://moonbar-rho.vercel.app  
-**Status:** deployed; most page content is written directly in the source.
+**Live site:** [moonbar-rho.vercel.app](https://moonbar-rho.vercel.app)
 
-![MoonBar live homepage](docs/screenshots/moonbar-homepage.png)
+## Screenshots
 
-## What’s on the site
+![MoonBar homepage and section navigation](docs/screenshots/moonbar-homepage.png)
 
-The home page has a photo carousel, navigation, venue and menu sections, artist listings, a photo archive, social links, contact details, and an embedded map. Reservation links direct visitors to the venue’s contact options.
+![MoonBar drinks, wine, and shisha experience section](docs/screenshots/moonbar-experience.png)
 
-There is no booking system, payment flow, content-management system, or application database.
+![MoonBar food and drinks menu](docs/screenshots/moonbar-menu.png)
 
-## How it is built
+![MoonBar archive of memories from a previous season](docs/screenshots/moonbar-memories.png)
 
-Next.js provides the app and page routing. React components make up the page sections and interactive parts. TypeScript is used in the components, Tailwind CSS handles most styling, and Framer Motion adds animations. Images and the showcase video are in the public folder.
+## Visitor experience
 
-See [Architecture](docs/ARCHITECTURE.md) for the page structure and [Deployment](docs/DEPLOYMENT.md) for the hosting details recorded in the repository.
+The page combines section navigation, a photo carousel, venue and menu information, artist listings, an image archive, social links, contact details, and an embedded map. Motion and the animated splash screen support the visual presentation. Reservation links take visitors to the venue’s contact options.
+
+## Implementation
+
+Next.js 14 provides the page and app structure. React components compose the sections and interactive elements, Tailwind CSS handles responsive styling, and Framer Motion powers animations. Images and the showcase video are served from `public/`.
+
+Artist and event details are static content in the page source. Future updates should use dates confirmed by the venue before listing them as upcoming.
 
 ## Run locally
 
 You’ll need Node.js and npm.
 
-    npm ci
-    npm run dev
+```sh
+npm ci
+npm run dev
+```
 
-Open the local address printed by Next.js, usually http://localhost:3000.
+Open the local address printed by Next.js, usually <http://localhost:3000>.
 
-To make and run a production build:
+To build and run the production server:
 
-    npm run build
-    npm run start
+```sh
+npm run build
+npm run start
+```
 
 ## Checks
 
-The production build passed during the portfolio review. The lint command opens Next.js first-run configuration because no ESLint configuration is checked in, so there is no lint result to report. The repository has no test script or test suite.
+The production build passed during the portfolio review. The repository has no test script. `npm run lint` opens Next.js first-run configuration because no ESLint configuration is checked in.
 
-## Content to review
+See [Architecture](docs/ARCHITECTURE.md) and [Deployment](docs/DEPLOYMENT.md) for page structure and hosting notes.
 
-Artist and event details are hard-coded in page components. The dates shown for the 2026 season have passed, and the older archive is labelled Summer 2025. I left the dates unchanged because the repository does not contain a newer verified schedule. Confirm event information with the venue before describing any lineup as upcoming.
+## Technologies
 
-No application environment variables are required by the checked source. No license file is included.
+| Technology | Role |
+| --- | --- |
+| Next.js and React | Page structure, routing, and interactive components |
+| TypeScript | Component and application code |
+| Tailwind CSS | Responsive styling |
+| Framer Motion | Page and component animations |
+
